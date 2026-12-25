@@ -4,18 +4,13 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,11 +21,19 @@ jobs:
       - run: npm test
       # The site lives under /<repository name>/ on GitHub Pages.
       - run: npm run build -- --base=/${{ github.event.repository.name }}/
-      # GitHub Pages serves 404.html for unknown addresses, so links such as /dashboard/fields/F01 open the app.
-      - run: cp dist/index.html dist/404.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # GitHub Pages shows what is on the gh-pages branch. That branch holds only the built site, so never edit it by hand.
+      - name: Put the built site on gh-pages
+        working-directory: dist
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          # Unknown addresses get 404.html, so links such as /dashboard/fields/F01 open the app.
+          cp index.html 404.html
+          touch .nojekyll
+          echo "$GITHUB_SHA" > version.txt
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish $GITHUB_SHA"
+          git push -f "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
