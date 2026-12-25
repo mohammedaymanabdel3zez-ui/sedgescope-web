@@ -2,6 +2,8 @@
 
 Website and field dashboard for SedgeScope, a graduation project at the Faculty of Computer Science, Nahda University in Beni Suef.
 
+Live site, with sample data: https://mohammedaymanabdel3zez-ui.github.io/sedgescope-web/
+
 ## Run it
 
 You need Node.js 22.12 or later.
@@ -17,7 +19,7 @@ The site opens at http://localhost:5173 and the dashboard at http://localhost:51
 
 1. Create a branch: `git switch -c your-name/what-you-change`
 2. Run `npm run check`
-3. Push the branch and open a pull request. Mohamed Ayman reviews and merges it.
+3. Push the branch and open a pull request. Mohamed Ayman reviews and merges it. A merge to `main` also updates the live site.
 
 ## Where things are
 

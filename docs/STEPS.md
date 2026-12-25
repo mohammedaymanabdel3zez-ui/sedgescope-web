@@ -8,4 +8,4 @@
 - [x] 4. Choose between fields when there is more than one
 - [ ] 5. Agree on `docs/API.md` with Antonios and Adam, then connect the real backend
 - [ ] 6. Sign-in, after the backend decides how it works
-- [ ] 7. Publish the site
+- [x] 7. Publish the site on GitHub Pages, with sample data until step 5 is done

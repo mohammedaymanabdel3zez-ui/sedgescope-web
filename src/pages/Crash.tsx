@@ -9,7 +9,7 @@ export default function Crash() {
       <p>Check that you are online, then load it again.</p>
       <p lang="ar" dir="rtl">الصفحة ما فتحتش. اتأكد إن فيه نت وجرّب تاني.</p>
       <button className="btn outline" onClick={() => location.reload()}>Load again</button>
-      <a className="back" href="/">Go to the home page</a>
+      <a className="back" href={import.meta.env.BASE_URL}>Go to the home page</a>
     </main>
   )
 }
